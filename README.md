@@ -1,5 +1,10 @@
 # Light-repair
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.2-green)](https://minecraft.net)
+[![Fabric](https://img.shields.io/badge/Mod%20Loader-Fabric-dbd0b4)](https://fabricmc.net)
+
+
 修复 [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) 连接基岩版（Bedrock）服务器后，Java 客户端光照被限制的问题。
 
 ## 背景
