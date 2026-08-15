@@ -1,0 +1,79 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+    // ViaFabricPlus 依赖库（用于 API 引用；当前阶段仅作预留，后续按需启用）
+    maven { url 'https://maven.fabricmc.net/' }
+    maven { url 'https://api.modrinth.com/maven' }
+    maven { url 'https://maven.neoforged.net/releases' }
+}
+
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        'light-repair' {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    // Minecraft（26.2 使用 Mojang 官方映射，不配置 Yarn）
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Fabric API
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // ViaFabricPlus（必须依赖；4.6.1 为最后一个稳定支持 26.2 + Bedrock 的版本）
+    // 说明：骨架阶段尚未引用 ViaFabricPlus 的 Java API，故暂不引入该依赖。
+    // 运行时依赖由 fabric.mod.json 的 depends.viafabricplus 保证（玩家需自行安装）。
+    // 后续若要引用 API，需先确认 Modrinth Maven 坐标或改用本地 libs 引入：
+    //   modImplementation "maven.modrinth:viafabricplus:4.6.1"
+    // 注意：当前 Loom 1.17.19 未注册 modImplementation 配置，需改用 implementation 或先验证坐标。
+    // modImplementation "maven.modrinth:viafabricplus:4.6.1"
+}
+
+processResources {
+    def version = project.version
+    inputs.property 'version', version
+
+    filesMatching('fabric.mod.json') {
+        expand 'version': version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    def projectName = project.name
+    inputs.property 'projectName', projectName
+
+    from('LICENSE') {
+        rename { "${it}_${projectName}" }
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.moxi.lightrepair.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "client.LayerLightSectionStorageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
