@@ -170,6 +170,31 @@ public final class LightEngineFixer {
         LIGHT_SOURCE_CACHE.clear();
     }
 
+    /**
+     * <b>从持久化缓存强制覆盖</b>（Max 特别版专用）。
+     *
+     * <p>当某个区块（重新）加载时，直接读取 {@link LightSourceCache} 中已保存的该区块光源坐标，
+     * 对每个坐标调用 {@link #injectBlock} 强制注入。这样即使 ViaBedrock 清空了 block light，
+     * 光源也能在区块加载后第一时间恢复，而无需等待完整重建扫描。</p>
+     *
+     * <p>必须由<b>主线程</b>调用（光照引擎非线程安全）。返回实际注入的坐标数供调用方统计。</p>
+     *
+     * @param chunkPos 目标区块坐标
+     * @return 本次强制覆盖注入的光源坐标数
+     */
+    public static int forceReinjectFromCache(final ChunkPos chunkPos) {
+        final Set<BlockPos> cached = LightSourceCache.get(chunkPos);
+        if (cached.isEmpty()) {
+            return 0;
+        }
+        int count = 0;
+        for (BlockPos pos : cached) {
+            injectBlock(pos);
+            count++;
+        }
+        return count;
+    }
+
     private static ClientLevel currentLevel() {
         final Minecraft minecraft = Minecraft.getInstance();
         if (minecraft == null || minecraft.level == null) {
