@@ -6,7 +6,7 @@
 
 修复 [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) 连接基岩版（Bedrock）服务器后，Java 客户端光照被限制的问题。
 
-> **当前分支：Max 特别版（dev/bedrock-max）** —— 面向懒人：进入基岩版服务器后<b>自动</b>重建光照，
+> **当前分支：Max 特别版** —— 面向懒人：进入基岩版服务器后<b>自动</b>重建光照，
 > 无需手动敲指令；支持多线程异步扫描与光源状态持久化缓存。
 
 ## 背景
